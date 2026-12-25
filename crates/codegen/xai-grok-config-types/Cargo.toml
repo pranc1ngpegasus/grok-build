@@ -1,9 +1,9 @@
 [package]
+description = "Leaf configuration value types for the grok CLI, extracted from xai-grok-shell for dependency inversion."
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-config-types"
 version = "0.1.0"
-edition.workspace = true
-description = "Leaf configuration value types for the grok CLI, extracted from xai-grok-shell for dependency inversion."
 
 [dependencies]
 serde = { workspace = true, features = ["derive"] }

@@ -1,9 +1,9 @@
 [package]
-name = "xai-grok-pager-minimal"
-version = "0.1.0"
+authors = ["xAI"]
 edition.workspace = true
 license = "Apache-2.0"
-authors = ["xAI"]
+name = "xai-grok-pager-minimal"
+version = "0.1.0"
 
 # `xai-ratatui-inline` is reached only through the pager's re-exported
 # `PagerTerminal` type (its `insert_before` / viewport methods), so this crate
@@ -22,12 +22,11 @@ ignored = ["xai-ratatui-inline"]
 xai-grok-pager = { path = "../xai-grok-pager", default-features = false }
 
 # Rendering primitives (must match the pager's versions).
+crossterm = { workspace = true, features = ["bracketed-paste", "event-stream"] }
 ratatui = { workspace = true, features = ["crossterm", "unstable-widget-ref"] }
-crossterm = { workspace = true, features = ["event-stream", "bracketed-paste"] }
+tracing = { workspace = true }
 # Transcript temp-file names (`grok-transcript-<uuid>.ansi`).
 uuid = { workspace = true, features = ["v4"] }
-tracing = { workspace = true }
-
 # Native scrollback / inline viewport engine (`insert_before`, viewport sizing).
 # Used only via the pager's re-exported `PagerTerminal`; see the
 # `[package.metadata.cargo-shear]` note above.
@@ -51,7 +50,9 @@ xai-token-estimation = { workspace = true }
 # The unit tests reuse the pager's test-only view-model constructors
 # (`test_agent_view`, yolo/auto setters), gated behind its test-only
 # helpers.
-xai-grok-pager = { path = "../xai-grok-pager", default-features = false, features = ["test-support"] }
+xai-grok-pager = { path = "../xai-grok-pager", default-features = false, features = [
+  "test-support",
+] }
 # The feedback-form render tests flip the pager's process-global embedded
 # modal flag and must not interleave.
 serial_test = { workspace = true }

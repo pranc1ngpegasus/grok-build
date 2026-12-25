@@ -1,9 +1,9 @@
 [package]
+description = "Grok config: grok_home, effective config (requirements over user over managed), TOML merge, service endpoints, remote settings, and vendor compat"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-config"
 version = "0.1.0"
-edition.workspace = true
-description = "Grok config: grok_home, effective config (requirements over user over managed), TOML merge, service endpoints, remote settings, and vendor compat"
 
 [dependencies]
 agent-client-protocol = { workspace = true }
@@ -29,8 +29,8 @@ urlencoding = { workspace = true }
 which = { workspace = true }
 xai-dirs = { workspace = true }
 xai-grok-env = { workspace = true }
-xai-tty-utils = { workspace = true }
 xai-grok-version = { workspace = true }
+xai-tty-utils = { workspace = true }
 
 # core-foundation: read macOS MDM managed preferences (`ai.x.grok`) for the
 # admin-deployed requirements layer.

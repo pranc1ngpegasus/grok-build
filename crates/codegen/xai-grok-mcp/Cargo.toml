@@ -1,18 +1,18 @@
 [package]
+authors = ["xAI"]
+description = "MCP integration crate. Quarantines rmcp + reqwest 0.13 (rmcp 3.x requires reqwest >= 0.13.2 while the rest of the workspace uses reqwest 0.12) and owns the MCP credential store and OAuth flow orchestrator."
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-mcp"
 version = "0.1.0"
-edition.workspace = true
-description = "MCP integration crate. Quarantines rmcp + reqwest 0.13 (rmcp 3.x requires reqwest >= 0.13.2 while the rest of the workspace uses reqwest 0.12) and owns the MCP credential store and OAuth flow orchestrator."
-authors = ["xAI"]
 
 [dependencies]
 rmcp = { version = "3.4", features = [
-    "auth",
-    "client",
-    "transport-async-rw",
-    "transport-streamable-http-client-reqwest",
-    "reqwest",
+  "auth",
+  "client",
+  "reqwest",
+  "transport-async-rw",
+  "transport-streamable-http-client-reqwest",
 ] }
 xai-grok-extra-ca = { workspace = true }
 xai-grok-version = { workspace = true }
@@ -21,10 +21,10 @@ xai-grok-version = { workspace = true }
 #   kept for future MCP transports that may need it).
 # - `query`/`form` opt-in features stay off; rmcp transports don't use them.
 reqwest = { version = "0.13", default-features = false, features = [
-    "blocking",
-    "json",
-    "rustls",
-    "stream",
+  "blocking",
+  "json",
+  "rustls",
+  "stream",
 ] }
 
 # Deps for credentials.rs + oauth.rs.
@@ -49,16 +49,16 @@ sse-stream = "0.2"
 
 # Deps for servers.rs.
 agent-client-protocol = { workspace = true }
-xai-grok-session-events = { workspace = true }
 futures = { workspace = true }
 which = { workspace = true }
+xai-grok-session-events = { workspace = true }
 # Atomic descriptor writes (NamedTempFile + persist) in materialize_descriptors.
 tempfile = { workspace = true }
 # Child-network restriction on stdio server spawns; enforce is feature-unified
 # from the binary crate, matching the other consumers.
 xai-grok-sandbox = { path = "../xai-grok-sandbox", default-features = false }
-xai-grok-tools = { workspace = true }
 xai-grok-telemetry = { workspace = true }
+xai-grok-tools = { workspace = true }
 xai-grok-workspace-types = { workspace = true }
 xai-tool-protocol = { workspace = true }
 xai-tool-runtime = { workspace = true }

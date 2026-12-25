@@ -1,9 +1,9 @@
 [package]
+description = "Local, ACP, and PTY terminal runners extracted from xai-grok-shell so they compile in parallel."
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-shell-terminal"
 version = "0.1.0"
-edition.workspace = true
-description = "Local, ACP, and PTY terminal runners extracted from xai-grok-shell so they compile in parallel."
 
 [dependencies]
 agent-client-protocol = { workspace = true }
@@ -12,18 +12,22 @@ base64 = { workspace = true }
 chrono = { workspace = true }
 futures = { workspace = true }
 portable-pty = "0.9"
-process-wrap = { version = "9.0.0", features = ["tokio1", "job-object", "creation-flags"] }
+process-wrap = { version = "9.0.0", features = [
+  "creation-flags",
+  "job-object",
+  "tokio1",
+] }
 serde = { workspace = true }
 serde_json = { workspace = true }
 shlex = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = [
-    "fs",
-    "io-util",
-    "macros",
-    "process",
-    "sync",
-    "time",
+  "fs",
+  "io-util",
+  "macros",
+  "process",
+  "sync",
+  "time",
 ] }
 tracing = { workspace = true }
 uuid = { workspace = true, features = ["v7"] }

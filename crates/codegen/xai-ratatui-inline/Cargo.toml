@@ -1,9 +1,9 @@
 [package]
-name = "xai-ratatui-inline"
-version = "0.1.0"
+authors = ["xAI"]
 edition.workspace = true
 license = "Apache-2.0"
-authors = ["xAI"]
+name = "xai-ratatui-inline"
+version = "0.1.0"
 
 [dependencies]
 # ANSI escape parsing for the line splitter (production). Same VTE-style
@@ -26,12 +26,12 @@ serde_json = { workspace = true }
 termwiz = { workspace = true }
 
 [[bench]]
-name = "bench"
 harness = false
+name = "bench"
 
 [features]
 scrolling-regions = [
-    "ratatui/scrolling-regions",
+  "ratatui/scrolling-regions",
 ] # required for terminal fork only
 # Exposes frame-inspection helpers (`Terminal::completed_buffer`) to downstream crates' test builds.
 test-support = []

@@ -1,9 +1,9 @@
 [package]
+description = "Actor-based chat state management for xAI agents"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-chat-state"
 version = "0.1.0"
-edition.workspace = true
-description = "Actor-based chat state management for xAI agents"
 
 [features]
 default-bazel = []
@@ -13,7 +13,7 @@ indexmap = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 strum = { workspace = true }
-tokio = { workspace = true, features = ["sync", "rt", "macros"] }
+tokio = { workspace = true, features = ["macros", "rt", "sync"] }
 tokio-util = { workspace = true }
 tracing = { workspace = true }
 # `CompactionDetail`, embedded in `CompactionMode::Segments`.

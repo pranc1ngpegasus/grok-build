@@ -1,15 +1,15 @@
 [package]
-name = "xai-grok-pager"
-version = "1.0.45"
+authors = ["xAI"]
 edition.workspace = true
 license = "Apache-2.0"
-authors = ["xAI"]
+name = "xai-grok-pager"
+version = "1.0.45"
 
 [dependencies]
 # TTY safety — detach subprocesses from the controlling terminal
 dunce = { workspace = true }
-xai-tty-utils = { workspace = true }
 xai-grok-version = { workspace = true }
+xai-tty-utils = { workspace = true }
 
 # Shared prompt-queue wire types
 xai-prompt-queue = { workspace = true }
@@ -24,29 +24,29 @@ xai-grok-gboom = { path = "../xai-grok-gboom" }
 xai-grok-pager-diff = { path = "../xai-grok-pager-diff" }
 
 # Rendering
+crossterm = { workspace = true, features = ["bracketed-paste", "event-stream"] }
 ratatui = { workspace = true, features = ["crossterm", "unstable-widget-ref"] }
-xai-grok-announcements = { workspace = true }
-crossterm = { workspace = true, features = ["event-stream", "bracketed-paste"] }
-textwrap = { workspace = true }
 regex = { workspace = true }
-unicode-width = { workspace = true }
-unicode-segmentation = { workspace = true }
 strip-ansi-escapes = { workspace = true }
+textwrap = { workspace = true }
+unicode-segmentation = { workspace = true }
+unicode-width = { workspace = true }
+xai-grok-announcements = { workspace = true }
 
 # Markdown / syntax highlighting
+syntect = { workspace = true }
 xai-grok-markdown = { workspace = true }
 # Inline Mermaid rendering engine. Always compiled (no feature gate): the
 # dagre-based vendored engine renders detected ```mermaid fences out of process,
 # gated only at runtime by the `appearance.render_mermaid` setting.
 xai-grok-mermaid = { workspace = true }
-syntect = { workspace = true }
 
 # Data
-similar = { workspace = true }
-indexmap = { workspace = true }
 blake3 = { workspace = true }
+indexmap = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
+similar = { workspace = true }
 strum = { workspace = true }
 toml = { workspace = true }
 toml_edit = { workspace = true, features = ["serde"] }
@@ -59,23 +59,23 @@ portable-pty = "0.9"
 
 # Utilities
 anyhow = { workspace = true }
-thiserror = { workspace = true }
-shlex = { workspace = true }
 clap = { workspace = true, features = ["derive"] }
 clap_complete = { workspace = true }
 rand = { workspace = true }
+shlex = { workspace = true }
+tempfile = { workspace = true, optional = true }
+thiserror = { workspace = true }
 tokio = { workspace = true, features = [
-    "sync",
-    "rt",
-    "macros",
-    "rt-multi-thread",
-    "signal",
-    "io-util",
-    "io-std",
+  "io-std",
+  "io-util",
+  "macros",
+  "rt",
+  "rt-multi-thread",
+  "signal",
+  "sync",
 ] }
 tokio-stream = { workspace = true, optional = true }
 tokio-util = { workspace = true, features = ["compat"] }
-tempfile = { workspace = true, optional = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 
@@ -88,64 +88,66 @@ obfstr = { workspace = true }
 nucleo = { workspace = true }
 
 # Prompt text input
-xai-ratatui-textarea = { workspace = true }
 xai-ratatui-inline = { workspace = true }
+xai-ratatui-textarea = { workspace = true }
 
 # Update
 xai-grok-update = { path = "../xai-grok-update", default-features = false }
 
 # ACP
 agent-client-protocol = { workspace = true }
+backon = { workspace = true }
+chrono = { workspace = true }
+flate2 = { workspace = true }
+gethostname = { workspace = true, optional = true }
+tar = { workspace = true }
+walkdir = { workspace = true }
 xai-acp-lib = { workspace = true }
 xai-chat-state = { path = "../xai-chat-state", optional = true }
+xai-dirs = { workspace = true }
+xai-fast-worktree = { path = "../xai-fast-worktree", features = ["metadata"] }
 xai-file-utils = { path = "../xai-file-utils" }
 # Crash-recovery registry of open TUI sessions.
 xai-grok-active-sessions = { workspace = true }
+xai-grok-agent = { workspace = true }
+xai-grok-cloud-config = { workspace = true }
 xai-grok-config = { workspace = true }
+xai-grok-dashboard-store = { workspace = true }
 xai-grok-external-agent-migration = { workspace = true }
 xai-grok-feedback = { workspace = true }
-xai-grok-sampling-types = { path = "../xai-grok-sampling-types", optional = true }
-xai-tool-types = { workspace = true }
-xai-dirs = { workspace = true }
-xai-grok-dashboard-store = { workspace = true }
-# Voice dictation. `audio` (mic capture) is enabled on every target. On
-# macOS/Windows it links cpal; on Linux it compiles a subprocess-recorder
-# backend instead, so cpal -> alsa-sys never reaches the static musl binary
-# (cpal is target-gated to non-Linux inside xai-grok-voice).
-xai-grok-voice = { path = "../xai-grok-voice", default-features = false, features = ["audio"] }
+# Foreign coding-agent session discovery.
+xai-grok-foreign-sessions = { workspace = true }
+# Blocked-card copy: `hook_display_name` lives next to the hook-name grammar.
+xai-grok-hooks = { path = "../xai-grok-hooks" }
 xai-grok-login = { workspace = true }
-xai-grok-cloud-config = { workspace = true }
+xai-grok-otel = { workspace = true }
+xai-grok-plugin-marketplace = { path = "../xai-grok-plugin-marketplace" }
+xai-grok-sampling-types = { path = "../xai-grok-sampling-types", optional = true }
+xai-grok-sandbox = { path = "../xai-grok-sandbox", default-features = false }
 xai-grok-shell = { path = "../xai-grok-shell", default-features = false }
 # The status-line contract: the config the user writes and the payload the
 # agent sends. A leaf crate rather than the agent's, so the client reads it
 # from upstream of the crate that fills it in.
 xai-grok-status-line = { workspace = true }
-xai-grok-workspace = { workspace = true }
-# Foreign coding-agent session discovery.
-xai-grok-foreign-sessions = { workspace = true }
-xai-token-estimation = { workspace = true }
 xai-grok-telemetry = { workspace = true }
-xai-grok-otel = { workspace = true }
-xai-fast-worktree = { path = "../xai-fast-worktree", features = ["metadata"] }
-gethostname = { workspace = true, optional = true }
-backon = { workspace = true }
-chrono = { workspace = true }
-flate2 = { workspace = true }
-tar = { workspace = true }
 xai-grok-tools = { workspace = true }
-xai-grok-agent = { workspace = true }
-xai-grok-plugin-marketplace = { path = "../xai-grok-plugin-marketplace" }
-# Blocked-card copy: `hook_display_name` lives next to the hook-name grammar.
-xai-grok-hooks = { path = "../xai-grok-hooks" }
+# Voice dictation. `audio` (mic capture) is enabled on every target. On
+# macOS/Windows it links cpal; on Linux it compiles a subprocess-recorder
+# backend instead, so cpal -> alsa-sys never reaches the static musl binary
+# (cpal is target-gated to non-Linux inside xai-grok-voice).
+xai-grok-voice = { path = "../xai-grok-voice", default-features = false, features = [
+  "audio",
+] }
+xai-grok-workspace = { workspace = true }
 xai-hooks-plugins-types = { path = "../xai-hooks-plugins-types" }
-walkdir = { workspace = true }
-xai-grok-sandbox = { path = "../xai-grok-sandbox", default-features = false }
+xai-token-estimation = { workspace = true }
+xai-tool-types = { workspace = true }
 
 # Base64 encoding for image data
 base64 = { workspace = true }
 
 # Image decoding/resizing for clipboard image validation before send
-image = { workspace = true, features = ["png", "jpeg", "tiff", "gif", "webp"] }
+image = { workspace = true, features = ["gif", "jpeg", "png", "tiff", "webp"] }
 
 # ID generation
 uuid = { workspace = true, features = ["v4", "v7"] }
@@ -156,7 +158,7 @@ shellexpand = "3.1"
 # libgit2 for the startup git-info populator (no fork/exec, runs once on launch
 # in spawn_blocking; the render path never touches git directly).
 git2 = { version = "0.20", default-features = false, features = [
-    "vendored-libgit2",
+  "vendored-libgit2",
 ] }
 urlencoding = { workspace = true }
 
@@ -173,9 +175,9 @@ parking_lot.workspace = true
 # signal-hook: SIGWINCH handler for the `grok wrap` PTY wrapper (pty_wrap.rs).
 # libc: poll/read for non-blocking terminal reads in theme/osc11.rs.
 [target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
 nix = { workspace = true, features = ["signal"] }
 signal-hook = { workspace = true }
-libc = { workspace = true }
 
 # core-foundation: IOKit power assertions for sleep prevention (SleepInhibitor).
 [target.'cfg(target_os = "macos")'.dependencies]
@@ -189,46 +191,50 @@ core-foundation = { workspace = true }
 windows-sys = { version = "0.59", features = ["Win32_System_Console"] }
 
 [dev-dependencies]
-tokio = { workspace = true, features = ["test-util"] }
-xai-interjection-core = { workspace = true }
-# The fixture that builds a `[ui.status_line]` section field by field.
-xai-grok-status-line = { workspace = true, features = ["test-support"] }
-xai-grok-pager-render = { path = "../xai-grok-pager-render", features = ["test-support"] }
-xai-ratatui-inline = { workspace = true, features = ["test-support"] }
-xai-grok-gboom = { path = "../xai-grok-gboom", features = ["test-support"] }
-xai-grok-login = { workspace = true, features = ["test-support"] }
-xai-grok-shell = { path = "../xai-grok-shell", default-features = false, features = ["test-support"] }
+criterion = { workspace = true }
+insta = { workspace = true }
 pretty_assertions = { workspace = true }
-rstest = { workspace = true }
-wiremock = { workspace = true }
 # Decodes the clip-transcription request the voice tests capture off wiremock.
 prost = { workspace = true }
-insta = { workspace = true }
-criterion = { workspace = true }
-tempfile = { workspace = true }
+rstest = { workspace = true }
 serial_test = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+wiremock = { workspace = true }
 xai-grok-agent = { workspace = true }
+# Provider install for the in-process leader-cluster tests.
+xai-grok-extra-ca = { workspace = true }
+xai-grok-gboom = { path = "../xai-grok-gboom", features = ["test-support"] }
+xai-grok-login = { workspace = true, features = ["test-support"] }
+xai-grok-pager-render = { path = "../xai-grok-pager-render", features = [
+  "test-support",
+] }
+xai-grok-shell = { path = "../xai-grok-shell", default-features = false, features = [
+  "test-support",
+] }
+# The fixture that builds a `[ui.status_line]` section field by field.
+xai-grok-status-line = { workspace = true, features = ["test-support"] }
 # In-process leader-cluster harness (mock inference server; no cycle:
 # xai-grok-test-support depends on neither the pager nor the shell).
 xai-grok-test-support = { workspace = true, features = [] }
-# Provider install for the in-process leader-cluster tests.
-xai-grok-extra-ca = { workspace = true }
+xai-interjection-core = { workspace = true }
+xai-ratatui-inline = { workspace = true, features = ["test-support"] }
 
 [[bench]]
+harness = false
 name = "render"
-harness = false
 
 [[bench]]
+harness = false
 name = "search"
-harness = false
 
 [[bench]]
+harness = false
 name = "edit_highlight"
-harness = false
 
 [[bench]]
-name = "resize"
 harness = false
+name = "resize"
 
 # Settings modal regression tests — keyboard/mouse dispatch + registry
 # contracts. Not gated by `--ignored`; runs on every `cargo test`.
@@ -245,16 +251,16 @@ workspace = true
 
 [features]
 default = [
-    "jemalloc",
-    "sandbox-enforce",
-    "xai-grok-shell/default",
-    "xai-grok-update/default",
+  "jemalloc",
+  "sandbox-enforce",
+  "xai-grok-shell/default",
+  "xai-grok-update/default",
 ]
 default-bazel = [
-    "jemalloc",
-    "sandbox-enforce",
-    "test-support",
-    "local-workspace",
+  "jemalloc",
+  "local-workspace",
+  "sandbox-enforce",
+  "test-support",
 ]
 local-workspace = ["xai-grok-shell/local-workspace"]
 # No-op on this crate: the actual `#[global_allocator]` (and the
@@ -263,9 +269,12 @@ local-workspace = ["xai-grok-shell/local-workspace"]
 # workspace-uniform `[jemalloc, sandbox-enforce]` default set resolves
 # here too and the generated `crate_features` stay valid.
 jemalloc = []
-sandbox-enforce = ["xai-grok-sandbox/enforce"]
 release-dist = []
+sandbox-enforce = ["xai-grok-sandbox/enforce"]
 # Exposes test-only view-model constructors/setters (e.g. `test_agent_view`,
 # `AgentSession::set_yolo_mode_for_test`) to sibling crates' test builds — used
 # by `xai-grok-pager-minimal`'s unit tests. Never enabled in production builds.
-test-support = ["xai-grok-pager-render/test-support", "xai-grok-gboom/test-support"]
+test-support = [
+  "xai-grok-gboom/test-support",
+  "xai-grok-pager-render/test-support",
+]

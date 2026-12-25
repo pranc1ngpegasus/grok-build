@@ -1,9 +1,9 @@
 [package]
+description = "Lightweight request/response types for cli-chat-proxy API"
+edition.workspace = true
 license = "Apache-2.0"
 name = "prod-mc-cli-chat-proxy-types"
 version = "0.1.0"
-edition.workspace = true
-description = "Lightweight request/response types for cli-chat-proxy API"
 
 [features]
 default-bazel = []

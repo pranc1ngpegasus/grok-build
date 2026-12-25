@@ -1,9 +1,9 @@
 [package]
-license = "Apache-2.0"
+description = "Type-safe path wrappers for absolute and relative UTF-8 paths"
 edition.workspace = true
+license = "Apache-2.0"
 name = "xai-grok-paths"
 version = "0.1.0"
-description = "Type-safe path wrappers for absolute and relative UTF-8 paths"
 
 [dependencies]
 camino = { workspace = true }

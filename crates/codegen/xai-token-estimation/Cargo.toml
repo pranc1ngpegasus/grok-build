@@ -1,9 +1,9 @@
 [package]
+description = "Pure shared token-estimation primitives."
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-token-estimation"
 version = "0.1.0"
-edition.workspace = true
-description = "Pure shared token-estimation primitives."
 
 [dependencies]
 

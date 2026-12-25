@@ -1,9 +1,9 @@
 [package]
+description = "In-guest diagnostics HTTP server (/ready, /statusz, /logs) for the standalone workspace-server"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-diag-server"
 version = "0.1.0"
-edition.workspace = true
-description = "In-guest diagnostics HTTP server (/ready, /statusz, /logs) for the standalone workspace-server"
 
 [dependencies]
 anyhow = { workspace = true }

@@ -1,9 +1,9 @@
 [package]
-license = "Apache-2.0"
+description = "Regex sanitizer for Grok Build outbound data (Sentry / Mixpanel / product-event scrubbing)"
 edition.workspace = true
+license = "Apache-2.0"
 name = "xai-grok-secrets"
 version = "0.1.0"
-description = "Regex sanitizer for Grok Build outbound data (Sentry / Mixpanel / product-event scrubbing)"
 
 [dependencies]
 regex = { workspace = true }

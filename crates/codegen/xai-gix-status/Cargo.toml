@@ -1,12 +1,12 @@
 [package]
+description = "Shared gix status helpers: thread budget under RLIMIT_NPROC so produce-worker spawn cannot abort under panic=abort"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-gix-status"
 version = "0.1.0"
-edition.workspace = true
-description = "Shared gix status helpers: thread budget under RLIMIT_NPROC so produce-worker spawn cannot abort under panic=abort"
 
 [dependencies]
-gix = { workspace = true, features = ["status", "parallel"] }
+gix = { workspace = true, features = ["parallel", "status"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = { workspace = true }

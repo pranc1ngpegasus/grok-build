@@ -1,8 +1,8 @@
 [package]
-name = "xai-grok-markdown-fuzz"
-version = "0.0.0"
-publish = false
 edition = "2021"
+name = "xai-grok-markdown-fuzz"
+publish = false
+version = "0.0.0"
 
 [workspace]
 members = ["."]
@@ -18,8 +18,8 @@ path = ".."
 
 # All render modes: pretty/non-pretty × syntect/no-syntect × full/streaming
 [[bin]]
+bench = false
+doc = false
 name = "render_all"
 path = "fuzz_targets/render_all.rs"
 test = false
-doc = false
-bench = false

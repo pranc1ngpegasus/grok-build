@@ -1,9 +1,9 @@
 [package]
+description = "Actor-based sampling/inference layer for xAI grok (HTTP streaming + retry, no shell coupling)"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-sampler"
 version = "0.1.0"
-edition.workspace = true
-description = "Actor-based sampling/inference layer for xAI grok (HTTP streaming + retry, no shell coupling)"
 
 [dependencies]
 # Internal
@@ -21,11 +21,11 @@ chrono = { workspace = true, features = ["serde"] }
 eventsource-stream = { workspace = true }
 futures-util = { workspace = true }
 indexmap = { workspace = true, features = ["serde"] }
-reqwest = { workspace = true, features = ["stream", "rustls-tls-native-roots"] }
+reqwest = { workspace = true, features = ["rustls-tls-native-roots", "stream"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 strum = { workspace = true }
-tokio = { workspace = true, features = ["rt", "macros", "time", "sync"] }
+tokio = { workspace = true, features = ["macros", "rt", "sync", "time"] }
 tokio-util = { workspace = true }
 tracing = { workspace = true }
 uuid = { workspace = true, features = ["v4"] }
@@ -43,20 +43,20 @@ xai-grok-test-support = { workspace = true }
 # `start_paused = true` for deterministic timeout testing; `net` for
 # `TcpListener::bind` in the mock server harness.
 tokio = { workspace = true, features = [
-    "rt",
-    "macros",
-    "time",
-    "sync",
-    "test-util",
-    "net",
-    "rt-multi-thread",
+  "macros",
+  "net",
+  "rt",
+  "rt-multi-thread",
+  "sync",
+  "test-util",
+  "time",
 ] }
 
 [features]
+default-bazel = ["test-support"]
 # Cargo release builds omit the mock constructor. Bazel enables this via
 # `default-bazel` so shell tests link the same rlib.
 test-support = []
-default-bazel = ["test-support"]
 
 [lints]
 workspace = true

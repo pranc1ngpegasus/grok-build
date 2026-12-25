@@ -1,9 +1,9 @@
 [package]
+description = "Markdown rendering of compacted conversation segments and the on-disk segment-store naming convention"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-compaction-transcript"
 version = "0.1.0"
-edition.workspace = true
-description = "Markdown rendering of compacted conversation segments and the on-disk segment-store naming convention"
 
 [dependencies]
 # Section-8 scoping and keyword tokenizing for the INDEX rows.

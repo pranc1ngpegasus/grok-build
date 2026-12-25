@@ -25,18 +25,18 @@
 #    `[lints.clippy] all = allow` below does NOT relax unsafe review — re-verify
 #    on every upgrade.
 [package]
-name = "ordered_hashmap"
-version = "0.0.3"
-edition = "2021"
 description = "Ordered HashMap preserving insertion order (vendored, library-only)"
+edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/r3alst/ordered-hashmap"
+name = "ordered_hashmap"
 publish = false
+repository = "https://github.com/r3alst/ordered-hashmap"
+version = "0.0.3"
 
 [lib]
+doctest = false
 name = "ordered_hashmap"
 path = "src/lib.rs"
-doctest = false
 
 [dependencies]
 
