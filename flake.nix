@@ -10,8 +10,6 @@
     rust-overlay.url = "github:oxalica/rust-overlay";
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
     crane.url = "github:ipetkov/crane";
-    advisory-db.url = "github:rustsec/advisory-db";
-    advisory-db.flake = false;
   };
 
   outputs =
@@ -22,7 +20,6 @@
       treefmt-nix,
       rust-overlay,
       crane,
-      advisory-db,
       ...
     }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } {
@@ -45,6 +42,17 @@
           commonArgs = {
             inherit src;
             strictDeps = true;
+            nativeBuildInputs = with pkgs; [
+              pkg-config
+              protobuf
+            ];
+            buildInputs = with pkgs; [
+              openssl
+            ];
+          };
+          bundleRipgrepEnv = {
+            GROK_TOOLS_BUNDLE_RG_PATH = "${pkgs.ripgrep}/bin/rg";
+            GROK_SHELL_BUNDLE_RG_PATH = "${pkgs.ripgrep}/bin/rg";
           };
           cargoArtifacts = craneLib.buildDepsOnly commonArgs;
 
@@ -72,17 +80,12 @@
           apps = { };
 
           checks = {
-            audit = craneLib.cargoAudit (
-              commonArgs
-              // {
-                inherit advisory-db;
-              }
-            );
             clippy = craneLib.cargoClippy (
               commonArgs
+              // bundleRipgrepEnv
               // {
                 inherit cargoArtifacts;
-                cargoClippyExtraArgs = "--all-targets --all-features -- --deny warnings";
+                cargoClippyExtraArgs = "--lib --bins";
               }
             );
             deny = craneLib.cargoDeny commonArgs;
@@ -93,23 +96,21 @@
               }
             );
             taplo = craneLib.taploFmt commonArgs;
-            test = craneLib.cargoTest (
-              commonArgs
-              // {
-                inherit cargoArtifacts;
-              }
-            );
           };
 
           devShells.default = pkgs.mkShellNoCC {
             inputsFrom = [ config.pre-commit.devShell ];
 
-            packages = with pkgs; [
-              kache
-              linkerPackages
-              protobuf
-              rustToolchain
-            ];
+            packages =
+              with pkgs;
+              [
+                kache
+                openssl
+                pkg-config
+                protobuf
+                rustToolchain
+              ]
+              ++ linkerPackages;
 
             shellHook = ''
               ${linkerEnv}

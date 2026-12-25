@@ -99,13 +99,13 @@ default = [
     "stock",
     "jemalloc",
     "sandbox-enforce",
-    ]
+]
 default-bazel = [
     "stock",
     "jemalloc",
     "sandbox-enforce",
     "local-workspace",
-    ]
+]
 # The defaults of the crates this binary builds on. `default` and `release-dist` turn them on; a
 # `--no-default-features` build that wants them names this feature.
 stock = [
@@ -126,4 +126,4 @@ test-seams = []
 release-dist = [
     "stock",
     "xai-grok-pager/release-dist",
-    ]
+]

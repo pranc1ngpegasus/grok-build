@@ -138,7 +138,7 @@ test-util = []
 sandbox-enforce = ["xai-grok-sandbox/enforce"]
 default-bazel = [
     "sandbox-enforce",
-    ]
+]
 
 [dev-dependencies]
 tempfile = { workspace = true }
