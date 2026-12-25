@@ -1,9 +1,9 @@
 [package]
+description = "Checksum-tracked on-disk cache for the published subagent bundle (personas, roles, agents, skills)"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-bundle"
 version = "0.1.0"
-edition.workspace = true
-description = "Checksum-tracked on-disk cache for the published subagent bundle (personas, roles, agents, skills)"
 
 [features]
 # Exposes the archive/manifest fixtures (`test_helpers`) to downstream crates'

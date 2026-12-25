@@ -1,9 +1,9 @@
 [package]
-name = "xai-grok-gboom"
-version = "0.1.0"
+description = "The /gboom easter-egg raycaster game for the grok CLI pager"
 edition.workspace = true
 license = "Apache-2.0"
-description = "The /gboom easter-egg raycaster game for the grok CLI pager"
+name = "xai-grok-gboom"
+version = "0.1.0"
 
 [dependencies]
 crossterm = { workspace = true }

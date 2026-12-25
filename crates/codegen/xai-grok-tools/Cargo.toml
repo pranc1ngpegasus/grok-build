@@ -1,81 +1,98 @@
 [package]
-license = "Apache-2.0"
+description = "Grok tools library"
 edition.workspace = true
+license = "Apache-2.0"
 name = "xai-grok-tools"
 version = "0.1.220-alpha.4"
-description = "Grok tools library"
 
 [dependencies]
 anyhow = { workspace = true }
 arc-swap = { workspace = true }
-xai-dirs = { workspace = true }
+async-lsp = { workspace = true }
+async-openai = { workspace = true }
+async-stream = { workspace = true }
+async-trait = { workspace = true }
+base64 = { workspace = true }
+bstr = { workspace = true }
 derive_more = { workspace = true, features = ["from", "try_into"] }
 dunce = { workspace = true }
+educe = { workspace = true, features = ["Debug"] }
 encoding_rs = { workspace = true, optional = true }
 fs2 = { workspace = true }
-educe = { workspace = true, features = ["Debug"] }
-async-openai = { workspace = true }
-xai-tty-utils = { workspace = true }
+globset = { workspace = true }
+htmd = { workspace = true }
+ignore = { workspace = true }
+image = { workspace = true, features = [
+  "bmp",
+  "gif",
+  "ico",
+  "jpeg",
+  "png",
+  "tiff",
+  "webp",
+] }
+indexmap = { workspace = true, features = ["serde"] }
+infer = { workspace = true }
+kamadak-exif = { workspace = true, optional = true }
+minijinja = { version = "2", features = ["custom_syntax"] }
+parking_lot = { workspace = true }
+pdf_oxide = { workspace = true }
+pulldown-cmark = { workspace = true }
+quick-xml = { workspace = true }
+regex = { workspace = true }
+reqwest = { workspace = true, features = [
+  "brotli",
+  "deflate",
+  "gzip",
+  "json",
+  "rustls-tls",
+] }
+schemars = { workspace = true }
+scraper = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_path_to_error = { workspace = true }
+xai-computer-hub-core = { workspace = true }
+xai-computer-hub-sdk = { workspace = true }
+xai-dirs = { workspace = true }
 xai-grok-auth = { workspace = true }
 xai-grok-config = { path = "../xai-grok-config" }
-xai-grok-permission-rules = { workspace = true }
 xai-grok-extra-ca = { workspace = true }
 xai-grok-feedback = { workspace = true }
+xai-grok-image = { workspace = true }
+xai-grok-permission-rules = { workspace = true }
 xai-grok-tools-api = { path = "../xai-grok-tools-api" }
-xai-grok-workspace-types = { path = "../xai-grok-workspace-types" }
 xai-grok-version = { workspace = true }
+xai-grok-workspace-types = { path = "../xai-grok-workspace-types" }
 xai-interjection-core = { workspace = true }
 xai-message-delivery-core = { workspace = true }
 xai-token-estimation = { workspace = true }
-async-lsp = { workspace = true }
-async-stream = { workspace = true }
-bstr = { workspace = true }
-async-trait = { workspace = true }
-base64 = { workspace = true }
-xai-grok-image = { workspace = true }
-ignore = { workspace = true }
-infer = { workspace = true }
-globset = { workspace = true }
-image = { workspace = true, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff", "ico"] }
-kamadak-exif = { workspace = true, optional = true }
-pdf_oxide = { workspace = true }
+xai-tool-protocol = { workspace = true }
+xai-tool-runtime = { workspace = true }
+xai-tool-types = { workspace = true }
+xai-tty-utils = { workspace = true }
 # PPTX text extraction (implementations/read_file/pptx.rs). Deliberately NOT
 # `workspace = true`: the workspace `zip` pin has default features on, which
 # drag aes/bzip2/lzma/zstd into the shipped pager binary. PPTX entries are
 # only ever stored or deflated.
 zip = { version = "3", default-features = false, features = ["deflate-flate2"] }
-quick-xml = { workspace = true }
-indexmap = { workspace = true, features = ["serde"] }
-minijinja = { version = "2", features = ["custom_syntax"] }
-parking_lot = { workspace = true }
-htmd = { workspace = true }
-scraper = { workspace = true }
-reqwest = { workspace = true, features = ["rustls-tls", "json", "gzip", "brotli", "deflate"] }
-pulldown-cmark = { workspace = true }
-regex = { workspace = true }
-schemars = { workspace = true }
-serde = { workspace = true }
-serde_json = { workspace = true }
-serde_path_to_error = { workspace = true }
-xai-tool-runtime = { workspace = true }
-xai-tool-types = { workspace = true }
-xai-tool-protocol = { workspace = true }
-xai-computer-hub-core = { workspace = true }
-xai-computer-hub-sdk = { workspace = true }
 
 futures = { workspace = true }
+serde_yaml = { workspace = true }
+shellexpand = "3.1"
 similar = { workspace = true }
-strum = { version = "0.26", features = ["derive"] }
 strip-ansi-escapes = { workspace = true }
+strum = { version = "0.26", features = ["derive"] }
+tempfile = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = [
-    "io-std",
-    "process",
-    "rt",
-    "macros",
-    "rt-multi-thread",
-    "net",
-    "sync",
+  "io-std",
+  "macros",
+  "net",
+  "process",
+  "rt",
+  "rt-multi-thread",
+  "sync",
 ] }
 tokio-util = { workspace = true, features = ["compat"] }
 tonic = { workspace = true }
@@ -83,24 +100,21 @@ tracing = { workspace = true }
 unicode-normalization = { workspace = true, optional = true }
 url = { workspace = true }
 uuid = { workspace = true, features = ["v7"] }
+which = { workspace = true }
 wildmatch = { workspace = true }
 xai-grok-env = { workspace = true }
-serde_yaml = { workspace = true }
-shellexpand = "3.1"
-tempfile = { workspace = true }
-which = { workspace = true }
 
 chrono = { workspace = true }
+dhat = { workspace = true, optional = true }
 futures-util = { workspace = true }
-xai-grok-sandbox = { path = "../xai-grok-sandbox", default-features = false }
 xai-file-utils = { path = "../xai-file-utils" }
 xai-grok-otel = { workspace = true }
-dhat = { workspace = true, optional = true }
+xai-grok-sandbox = { path = "../xai-grok-sandbox", default-features = false }
 zstd = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
 command-fds = { version = "0.3", features = ["tokio"] }
-nix = { workspace = true, features = ["signal", "process", "fs"] }
+nix = { workspace = true, features = ["fs", "process", "signal"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libc = { workspace = true }
@@ -120,8 +134,8 @@ xai-grok-test-support = { workspace = true }
 xai-test-utils = { workspace = true }
 
 [build-dependencies]
-reqwest = { workspace = true, features = ["blocking", "rustls-tls"] }
 flate2 = { workspace = true }
+reqwest = { workspace = true, features = ["blocking", "rustls-tls"] }
 sha2 = { workspace = true }
 tar = { workspace = true }
 zstd = { workspace = true }
@@ -130,7 +144,7 @@ zstd = { workspace = true }
 workspace = true
 
 [features]
-default-bazel = ["serde"]
 default = ["serde"]
-serde = []
+default-bazel = ["serde"]
 dhat-heap = ["dep:dhat"]
+serde = []

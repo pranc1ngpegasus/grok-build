@@ -1,9 +1,9 @@
 [package]
+description = "Hidden exact-origin local HTTP and CONNECT proxy for Grok"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-egress-proxy"
 version = "0.1.0"
-edition.workspace = true
-description = "Hidden exact-origin local HTTP and CONNECT proxy for Grok"
 
 [dependencies]
 async-trait = { workspace = true }

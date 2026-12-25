@@ -1,9 +1,9 @@
 [package]
+description = "Lockstepped grok CLI version."
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-version"
 version = "1.0.45"
-edition.workspace = true
-description = "Lockstepped grok CLI version."
 
 [dependencies]
 semver = { workspace = true }

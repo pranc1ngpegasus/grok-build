@@ -1,9 +1,9 @@
 [package]
+description = "The status-line contract: the `[ui.status_line]` config a user writes and the payload the agent sends clients."
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-status-line"
 version = "0.1.0"
-edition.workspace = true
-description = "The status-line contract: the `[ui.status_line]` config a user writes and the payload the agent sends clients."
 
 [dependencies]
 serde = { workspace = true, features = ["derive"] }
@@ -16,10 +16,10 @@ serde_json = { workspace = true }
 toml = { workspace = true }
 
 [features]
+default-bazel = ["test-support"]
 # Gated so a cargo release build leaves the fixture out. The Bazel library
 # target enables `default-bazel`, since the tests that read it build against it.
 test-support = []
-default-bazel = ["test-support"]
 
 [lints]
 workspace = true

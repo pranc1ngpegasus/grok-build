@@ -1,9 +1,9 @@
 [package]
+description = "Pre-stop lifecycle broker for the workspace server: trigger endpoint, handler registry, and exec runner"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-lifecycle"
 version = "0.1.0"
-edition.workspace = true
-description = "Pre-stop lifecycle broker for the workspace server: trigger endpoint, handler registry, and exec runner"
 
 [dependencies]
 # Routes the diagnostics server serves next to its own.
@@ -16,13 +16,13 @@ strum = { workspace = true }
 tempfile = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = [
-    "fs",
-    "io-util",
-    "macros",
-    "process",
-    "rt",
-    "sync",
-    "time",
+  "fs",
+  "io-util",
+  "macros",
+  "process",
+  "rt",
+  "sync",
+  "time",
 ] }
 # `AbortOnDropHandle` for the exec output drain tasks.
 tokio-util = { workspace = true, features = ["rt"] }

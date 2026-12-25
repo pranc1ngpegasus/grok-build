@@ -1,7 +1,7 @@
 [package]
-license = "Apache-2.0"
 description = "Build protobuf"
 edition.workspace = true
+license = "Apache-2.0"
 name = "xai-proto-build"
 version = "0.0.0"
 

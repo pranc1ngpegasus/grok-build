@@ -1,15 +1,15 @@
 [package]
+description = "OS-level sandboxing for Grok Build using kernel primitives (Landlock/Seatbelt) via nono"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-sandbox"
 version = "0.1.0"
-edition.workspace = true
-description = "OS-level sandboxing for Grok Build using kernel primitives (Landlock/Seatbelt) via nono"
 
 [dependencies]
 anyhow = { workspace = true }
 chrono = { workspace = true, features = ["serde"] }
-xai-dirs = { workspace = true }
 dunce = { workspace = true }
+xai-dirs = { workspace = true }
 # The advisory lock every writer of a grants file takes around its read-modify-write.
 fs2 = { workspace = true }
 # Validates and matches every deny glob and the child environment filter on every target.

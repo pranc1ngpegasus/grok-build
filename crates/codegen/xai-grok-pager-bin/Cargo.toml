@@ -1,10 +1,10 @@
 [package]
-name = "xai-grok-pager-bin"
-version = "1.0.45"
-edition.workspace = true
-license = "Apache-2.0"
 authors = ["xAI"]
 default-run = "xai-grok-pager"
+edition.workspace = true
+license = "Apache-2.0"
+name = "xai-grok-pager-bin"
+version = "1.0.45"
 
 # Composition-root binary for the Grok Build TUI. The artifact is still named
 # `xai-grok-pager`. This package exists so the binary can link both the pager
@@ -22,41 +22,41 @@ xai-grok-pager = { path = "../xai-grok-pager", default-features = false }
 xai-grok-pager-minimal = { path = "../xai-grok-pager-minimal", default-features = false }
 
 # Agent runtime + leader/stdio/headless entry points.
+xai-acp-lib = { workspace = true }
+xai-crash-handler = { path = "../xai-crash-handler" }
 xai-grok-cloud-config = { workspace = true }
 xai-grok-login = { workspace = true }
 xai-grok-shell = { path = "../xai-grok-shell", default-features = false }
+xai-grok-telemetry = { workspace = true }
 xai-grok-update = { path = "../xai-grok-update", default-features = false }
 xai-grok-version = { workspace = true }
-xai-grok-telemetry = { workspace = true }
 xai-grok-workspace = { workspace = true }
-xai-crash-handler = { path = "../xai-crash-handler" }
-xai-acp-lib = { workspace = true }
 
 # Async runtime + misc.
-tokio = { workspace = true, features = [
-    "sync",
-    "rt",
-    "macros",
-    "rt-multi-thread",
-    "signal",
-    "io-util",
-    "io-std",
-] }
-tokio-util = { workspace = true, features = ["compat"] }
 anyhow = { workspace = true }
-tracing = { workspace = true }
-tracing-subscriber = { workspace = true }
-serde_json = { workspace = true }
 dunce = { workspace = true }
 semver = { workspace = true }
-xai-tty-utils = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true, features = [
+  "io-std",
+  "io-util",
+  "macros",
+  "rt",
+  "rt-multi-thread",
+  "signal",
+  "sync",
+] }
+tokio-util = { workspace = true, features = ["compat"] }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
 xai-grok-config = { workspace = true }
-xai-grok-sandbox = { path = "../xai-grok-sandbox", default-features = false }
 xai-grok-extra-ca = { workspace = true }
+xai-grok-sandbox = { path = "../xai-grok-sandbox", default-features = false }
+xai-tty-utils = { workspace = true }
 
 # Binary hardening: compile-time string + control-flow obfuscation.
-obfstr = { workspace = true }
 cryptify = { workspace = true }
+obfstr = { workspace = true }
 
 # Single-binary builds: the embedded runtime, its unpacker, and the site setup command.
 clap = { workspace = true, features = ["derive"], optional = true }
@@ -86,44 +86,42 @@ tikv-jemallocator = { workspace = true, optional = true, features = ["stats"] }
 # allocator; adds no new build units beyond what tikv-jemallocator pulls in.
 tikv-jemalloc-sys = { workspace = true, optional = true }
 # Heap-profile / stats mallctl helpers (prof.active, prof.dump, epoch, stats.*).
-tikv-jemalloc-ctl = { workspace = true, optional = true, features = ["stats", "use_std"] }
+tikv-jemalloc-ctl = { workspace = true, optional = true, features = [
+  "stats",
+  "use_std",
+] }
 
 [dev-dependencies]
-serial_test = { workspace = true }
 # `PagerArgs::try_parse_from` in the CLI-parsing unit tests (needs the
 # `clap::Parser` trait in scope).
 clap = { workspace = true, features = ["derive"] }
+serial_test = { workspace = true }
 
 [features]
-default = [
-    "stock",
-    "jemalloc",
-    "sandbox-enforce",
+default = ["jemalloc", "sandbox-enforce", "stock"]
+default-bazel = ["jemalloc", "local-workspace", "sandbox-enforce", "stock"]
+jemalloc = [
+  "dep:tikv-jemalloc-ctl",
+  "dep:tikv-jemalloc-sys",
+  "dep:tikv-jemallocator",
 ]
-default-bazel = [
-    "stock",
-    "jemalloc",
-    "sandbox-enforce",
-    "local-workspace",
+local-workspace = ["xai-grok-pager/local-workspace"]
+release-dist = ["stock", "xai-grok-pager/release-dist"]
+# xai-grok-workspace no longer enables sandbox-enforce by default, so enable it here.
+sandbox-enforce = [
+  "xai-grok-pager/sandbox-enforce",
+  "xai-grok-workspace/sandbox-enforce",
 ]
 # The defaults of the crates this binary builds on. `default` and `release-dist` turn them on; a
 # `--no-default-features` build that wants them names this feature.
 stock = [
-    "xai-grok-pager/default",
-    "xai-grok-pager-minimal/default",
-    "xai-grok-shell/default",
-    "xai-grok-update/default",
+  "xai-grok-pager-minimal/default",
+  "xai-grok-pager/default",
+  "xai-grok-shell/default",
+  "xai-grok-update/default",
 ]
-jemalloc = ["dep:tikv-jemallocator", "dep:tikv-jemalloc-sys", "dep:tikv-jemalloc-ctl"]
-# xai-grok-workspace no longer enables sandbox-enforce by default, so enable it here.
-sandbox-enforce = ["xai-grok-pager/sandbox-enforce", "xai-grok-workspace/sandbox-enforce"]
-local-workspace = ["xai-grok-pager/local-workspace"]
 # Test-only, prod-inert seam: lets the e2e harness install a TEST-signed managed-policy key the
 # spawned pager trusts. Double locked out of production: absent from `default`, `default-bazel`, and
 # `release-dist`, and the install hook is additionally gated on `debug_assertions` (off in shipped
 # `-c opt`/release builds). Never add this to a shipped feature set.
 test-seams = []
-release-dist = [
-    "stock",
-    "xai-grok-pager/release-dist",
-]

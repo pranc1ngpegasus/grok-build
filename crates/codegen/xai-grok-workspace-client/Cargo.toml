@@ -1,9 +1,9 @@
 [package]
+description = "Lightweight typed client for hub-proxied workspace.* RPCs (shared by xai-grok-shell proxy mode and other consumers)"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-workspace-client"
 version = "0.1.0"
-edition.workspace = true
-description = "Lightweight typed client for hub-proxied workspace.* RPCs (shared by xai-grok-shell proxy mode and other consumers)"
 
 [dependencies]
 semver = { workspace = true }

@@ -32,18 +32,18 @@
 #  - No `unsafe` remains (the `static mut` counter became an `AtomicUsize`; see
 #    local modification 2), and no filesystem / env / network I/O in the source.
 [package]
-name = "dagre_rust"
-version = "0.0.5"
-edition = "2021"
 description = "Dagre layout in Rust (vendored, library-only)"
+edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/r3alst/dagre-rust"
+name = "dagre_rust"
 publish = false
+repository = "https://github.com/r3alst/dagre-rust"
+version = "0.0.5"
 
 [lib]
+doctest = false
 name = "dagre_rust"
 path = "src/lib.rs"
-doctest = false
 
 [dependencies]
 graphlib_rust = { path = "../graphlib_rust" }

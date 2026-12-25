@@ -1,9 +1,9 @@
 [package]
+description = "SQLite-backed persistent dashboard workspace: membership, layout ranks, grouping"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-dashboard-store"
 version = "0.1.0"
-edition.workspace = true
-description = "SQLite-backed persistent dashboard workspace: membership, layout ranks, grouping"
 
 [dependencies]
 # rusqlite 0.37 + bundled = self-contained SQLite (>= 3.50.2).

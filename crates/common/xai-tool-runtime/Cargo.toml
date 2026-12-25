@@ -1,9 +1,9 @@
 [package]
+description = "Unified Tool trait, dispatch trait, error taxonomy, notifications, and search index for the xAI Computer Hub"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-tool-runtime"
 version = "0.1.0"
-edition.workspace = true
-description = "Unified Tool trait, dispatch trait, error taxonomy, notifications, and search index for the xAI Computer Hub"
 
 [dependencies]
 anyhow = { workspace = true }
@@ -18,7 +18,12 @@ xai-tool-protocol = { workspace = true }
 xai-tool-types = { workspace = true }
 
 [dev-dependencies]
-tokio = { workspace = true, features = ["rt", "rt-multi-thread", "macros", "test-util"] }
+tokio = { workspace = true, features = [
+  "macros",
+  "rt",
+  "rt-multi-thread",
+  "test-util",
+] }
 
 [lints]
 workspace = true

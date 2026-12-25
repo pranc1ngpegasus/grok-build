@@ -1,13 +1,21 @@
 [package]
-name = "xai-grok-image"
-version = "0.1.0"
+description = "Image validation and transcoding shared by Grok tools and clients"
 edition.workspace = true
 license = "Apache-2.0"
-description = "Image validation and transcoding shared by Grok tools and clients"
+name = "xai-grok-image"
+version = "0.1.0"
 
 [dependencies]
 crc32fast = { workspace = true }
-image = { workspace = true, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff", "ico"] }
+image = { workspace = true, features = [
+  "bmp",
+  "gif",
+  "ico",
+  "jpeg",
+  "png",
+  "tiff",
+  "webp",
+] }
 thiserror = { workspace = true }
 
 [dev-dependencies]

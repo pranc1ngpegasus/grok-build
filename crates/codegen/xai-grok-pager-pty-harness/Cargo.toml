@@ -1,11 +1,11 @@
 [package]
-name = "xai-grok-pager-pty-harness"
-version = "0.1.0"
-edition.workspace = true
-license = "Apache-2.0"
 authors = ["xAI"]
 description = "Shared PTY harness + scenario library for xai-grok-pager e2e tests and benchmarks."
+edition.workspace = true
+license = "Apache-2.0"
+name = "xai-grok-pager-pty-harness"
 publish = false
+version = "0.1.0"
 
 # Not imported into the production pager binary. Spawn-only pager tests live
 # here so `cargo test -p xai-grok-pager` / `cargo test -p xai-grok-pager-bin`
@@ -33,33 +33,33 @@ xai-grok-test-support = { workspace = true }
 
 # Async runtime + common helpers shared with the pager.
 tokio = { workspace = true, features = [
-    "sync",
-    "rt",
-    "macros",
-    "rt-multi-thread",
-    "io-util",
-    "io-std",
-    "time",
-    "net",
+  "io-std",
+  "io-util",
+  "macros",
+  "net",
+  "rt",
+  "rt-multi-thread",
+  "sync",
+  "time",
 ] }
 
 anyhow = { workspace = true }
 base64 = { workspace = true }
+image = { workspace = true, features = ["png"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
-strum = { workspace = true }
 serde_yaml = { workspace = true }
-image = { workspace = true, features = ["png"] }
+strum = { workspace = true }
 tempfile = { workspace = true }
 xai-tty-utils = { workspace = true }
 
 clap = { workspace = true, features = ["derive"] }
 
 [dev-dependencies]
-xai-interjection-core = { workspace = true }
 reqwest = { workspace = true }
-tracing-subscriber = { workspace = true }
 tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+xai-interjection-core = { workspace = true }
 # Fixture helpers for the spawn tests. All of these are already in the pager
 # binary's graph the tests exec, so they add no crate compiles.
 git2 = { workspace = true }
@@ -142,14 +142,14 @@ path = "src/bin/startup_tui_probe.rs"
 # Lives here (not in the pager crate) so it can share the harness source
 # without any path hacks.
 [[bench]]
+harness = false
 name = "pty_bench"
 path = "benches/pty_bench.rs"
-harness = false
 
 # paste_latency — clipboard paste latency CLI (macOS-only at runtime: drives
 # the REAL host pasteboard). Standalone so `--binary` can target old pager
 # artifacts for before/after comparisons.
 [[bench]]
+harness = false
 name = "paste_latency"
 path = "benches/paste_latency.rs"
-harness = false

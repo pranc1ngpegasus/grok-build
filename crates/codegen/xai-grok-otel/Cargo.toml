@@ -1,10 +1,10 @@
 [package]
+authors = ["xAI"]
+description = "OpenTelemetry foundation for Grok Build: W3C trace-context propagation, the OTLP HTTP client, and the tracing->OTLP span layer/provider"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-otel"
 version = "0.1.0"
-edition.workspace = true
-description = "OpenTelemetry foundation for Grok Build: W3C trace-context propagation, the OTLP HTTP client, and the tracing->OTLP span layer/provider"
-authors = ["xAI"]
 
 [features]
 default-bazel = []
@@ -26,8 +26,8 @@ tracing-opentelemetry = { workspace = true }
 tracing-subscriber = { workspace = true, features = ["env-filter"] }
 url = { workspace = true }
 xai-grok-auth = { workspace = true }
-xai-grok-extra-ca = { workspace = true }
 xai-grok-env = { workspace = true, optional = true }
+xai-grok-extra-ca = { workspace = true }
 xai-grok-secrets = { workspace = true }
 
 [dev-dependencies]

@@ -9,65 +9,50 @@
 
 [target.x86_64-apple-darwin]
 rustflags = [
-    "-C",
-    "link-arg=-undefined",
-    "-C",
-    "link-arg=dynamic_lookup",
-    "-C",
-    "force-unwind-tables=yes",
-    "-C",
-    "link-args=-ObjC",
+  "-Cforce-unwind-tables=yes",
+  "-Clink-args=-ObjC",
+  "-Clink-args=-undefined dynamic_lookup",
 ]
 
 [target.aarch64-apple-darwin]
 rustflags = [
-    "-C",
-    "link-arg=-undefined",
-    "-C",
-    "link-arg=dynamic_lookup",
-    "-C",
-    "force-unwind-tables=yes",
-    "-C",
-    "link-args=-ObjC",
+  "-Cforce-unwind-tables=yes",
+  "-Clink-args=-ObjC",
+  "-Clink-args=-undefined dynamic_lookup",
 ]
 
 [target.x86_64-unknown-linux-gnu]
-rustflags = ["-C", "force-unwind-tables=yes"]
+rustflags = ["-Cforce-unwind-tables=yes"]
 
 [target.aarch64-unknown-linux-gnu]
-rustflags = ["-C", "target-cpu=neoverse-v2", "-C", "force-unwind-tables=yes"]
+rustflags = ["-Cforce-unwind-tables=yes", "-Ctarget-cpu=neoverse-v2"]
 
 [target.x86_64-unknown-linux-musl]
 rustflags = [
-    "-C",
-    "force-unwind-tables=yes",
-    # Binary hardening (SECURITY): Full RELRO + non-executable stack
-    # These flags prevent: GOT overwrite attacks, lazy binding exploits, stack shellcode
-    # IMPORTANT: If changing build system (e.g. from cargo to Bazel-only),
-    # ensure equivalent linker hardening is applied to production binaries.
-    "-C",
-    "link-arg=-Wl,-z,relro,-z,now,-z,noexecstack",
+  "-Cforce-unwind-tables=yes",
+  # Binary hardening (SECURITY): Full RELRO + non-executable stack
+  # These flags prevent: GOT overwrite attacks, lazy binding exploits, stack shellcode
+  # IMPORTANT: If changing build system (e.g. from cargo to Bazel-only),
+  # ensure equivalent linker hardening is applied to production binaries.
+  "-Clink-arg=-Wl,-z,relro,-z,now,-z,noexecstack",
 ]
 
 [target.aarch64-unknown-linux-musl]
 rustflags = [
-    "-C",
-    "target-cpu=generic",
-    "-C",
-    "force-unwind-tables=yes",
-    # Binary hardening (SECURITY): Full RELRO + non-executable stack
-    # These flags prevent: GOT overwrite attacks, lazy binding exploits, stack shellcode
-    # IMPORTANT: If changing build system (e.g. from cargo to Bazel-only),
-    # ensure equivalent linker hardening is applied to production binaries.
-    "-C",
-    "link-arg=-Wl,-z,relro,-z,now,-z,noexecstack",
+  "-Cforce-unwind-tables=yes",
+  # Binary hardening (SECURITY): Full RELRO + non-executable stack
+  # These flags prevent: GOT overwrite attacks, lazy binding exploits, stack shellcode
+  # IMPORTANT: If changing build system (e.g. from cargo to Bazel-only),
+  # ensure equivalent linker hardening is applied to production binaries.
+  "-Clink-arg=-Wl,-z,relro,-z,now,-z,noexecstack",
+  "-Ctarget-cpu=generic",
 ]
 
 [target.x86_64-pc-windows-msvc]
-rustflags = ["-C", "force-unwind-tables=yes", "-C", "target-feature=+crt-static"]
+rustflags = ["-Cforce-unwind-tables=yes", "-Ctarget-feature=+crt-static"]
 
 [target.aarch64-pc-windows-msvc]
-rustflags = ["-C", "force-unwind-tables=yes", "-C", "target-feature=+crt-static"]
+rustflags = ["-Cforce-unwind-tables=yes", "-Ctarget-feature=+crt-static"]
 
 
 # jemalloc page size for Apple Silicon (macOS aarch64 uses 16KB pages = 2^14).
@@ -79,6 +64,10 @@ rustflags = ["-C", "force-unwind-tables=yes", "-C", "target-feature=+crt-static"
 # env vars below for those platforms.
 # See: https://github.com/tikv/jemallocator/issues/122
 [env]
+AARCH64_APPLE_DARWIN_JEMALLOC_SYS_WITH_LG_PAGE = "14"
+AARCH64_UNKNOWN_LINUX_GNU_JEMALLOC_SYS_WITH_LG_PAGE = "16"
+AARCH64_UNKNOWN_LINUX_MUSL_JEMALLOC_SYS_WITH_BACKGROUND_THREADS = "0"
+AARCH64_UNKNOWN_LINUX_MUSL_JEMALLOC_SYS_WITH_LG_PAGE = "16"
 SYSTEM_DEPS_DAV1D_BUILD_INTERNAL = "auto"
 # rusty_ffmpeg (rsmpeg): link the hermetic static FFmpeg staged by
 # third_party/ffmpeg/fetch_local.py and use the pregenerated bindings
@@ -87,7 +76,3 @@ SYSTEM_DEPS_DAV1D_BUILD_INTERNAL = "auto"
 FFMPEG_BINDING_PATH = { value = "third_party/ffmpeg/binding.rs", relative = true }
 FFMPEG_LIBS_DIR = { value = "third_party/ffmpeg/local/lib", relative = true }
 FFMPEG_LINK_MODE = "static"
-AARCH64_APPLE_DARWIN_JEMALLOC_SYS_WITH_LG_PAGE = "14"
-AARCH64_UNKNOWN_LINUX_GNU_JEMALLOC_SYS_WITH_LG_PAGE = "16"
-AARCH64_UNKNOWN_LINUX_MUSL_JEMALLOC_SYS_WITH_LG_PAGE = "16"
-AARCH64_UNKNOWN_LINUX_MUSL_JEMALLOC_SYS_WITH_BACKGROUND_THREADS = "0"

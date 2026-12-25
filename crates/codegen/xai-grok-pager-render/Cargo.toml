@@ -1,8 +1,8 @@
 [package]
-name = "xai-grok-pager-render"
-version = "0.1.0"
 edition.workspace = true
 license = "Apache-2.0"
+name = "xai-grok-pager-render"
+version = "0.1.0"
 
 [dependencies]
 # TTY safety
@@ -10,35 +10,35 @@ dunce = { workspace = true }
 xai-tty-utils = { workspace = true }
 
 # Rendering
+crossterm = { workspace = true, features = ["bracketed-paste", "event-stream"] }
+linkify = { workspace = true }
 ratatui = { workspace = true, features = [
-    "crossterm",
-    "unstable-widget-ref",
-    "unstable-backend-writer",
+  "crossterm",
+  "unstable-backend-writer",
+  "unstable-widget-ref",
 ] }
 ratatui-core = { workspace = true }
-crossterm = { workspace = true, features = ["event-stream", "bracketed-paste"] }
-textwrap = { workspace = true }
 regex = { workspace = true }
+textwrap = { workspace = true }
+tui-scrollbar = { workspace = true }
 unicode-bidi = { workspace = true }
 unicode-bidi-mirroring = { workspace = true }
-unicode-width = { workspace = true }
 unicode-segmentation = { workspace = true }
-linkify = { workspace = true }
-tui-scrollbar = { workspace = true }
+unicode-width = { workspace = true }
 
 # Markdown / syntax highlighting
-xai-grok-markdown = { workspace = true }
-syntect = { workspace = true }
 anstyle = { workspace = true }
 supports-color = { workspace = true }
+syntect = { workspace = true }
+xai-grok-markdown = { workspace = true }
 
 # Data
+chrono = { workspace = true }
+documented = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
-chrono = { workspace = true }
 toml = { workspace = true }
 toml_edit = { workspace = true, features = ["serde"] }
-documented = { workspace = true }
 
 # VTE terminal emulation for native rendering of command output (SGR, cursor, \r)
 vte = { workspace = true }
@@ -47,32 +47,32 @@ vte = { workspace = true }
 dark-light = "2"
 
 # Utilities
-strum = { workspace = true }
 anyhow = { workspace = true }
+strum = { workspace = true }
 tokio = { workspace = true, features = [
-    "sync",
-    "rt",
-    "macros",
-    "rt-multi-thread",
-    "signal",
-    "io-util",
-    "io-std",
+  "io-std",
+  "io-util",
+  "macros",
+  "rt",
+  "rt-multi-thread",
+  "signal",
+  "sync",
 ] }
 tracing = { workspace = true }
 
 # Prompt text input
-xai-ratatui-textarea = { workspace = true }
 xai-ratatui-inline = { workspace = true }
+xai-ratatui-textarea = { workspace = true }
 
 # ACP
 agent-client-protocol = { workspace = true }
 xai-grok-config = { workspace = true }
+xai-grok-gboom = { path = "../xai-grok-gboom" }
+xai-grok-paths = { path = "../xai-grok-paths" }
 xai-grok-shared = { workspace = true }
-xai-grok-workspace = { workspace = true }
 xai-grok-telemetry = { workspace = true }
 xai-grok-tools = { workspace = true }
-xai-grok-paths = { path = "../xai-grok-paths" }
-xai-grok-gboom = { path = "../xai-grok-gboom" }
+xai-grok-workspace = { workspace = true }
 
 # Base64 encoding for image data
 base64 = { workspace = true }
@@ -81,14 +81,14 @@ base64 = { workspace = true }
 blake3 = { workspace = true }
 
 # Image decoding/resizing for clipboard image validation before send
-image = { workspace = true, features = ["png", "jpeg", "tiff", "gif", "webp"] }
+image = { workspace = true, features = ["gif", "jpeg", "png", "tiff", "webp"] }
 
 # ID generation
 uuid = { workspace = true, features = ["v4"] }
 
 # Path computation
-xai-dirs = { workspace = true }
 shellexpand = "3.1"
+xai-dirs = { workspace = true }
 
 # Parsing
 url = { workspace = true }
@@ -104,9 +104,9 @@ libc = { workspace = true }
 # ShellExecuteW for opening URLs without cmd.exe (link_opener).
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.59", features = [
-    "Win32_Graphics_Gdi",
-    "Win32_UI_Shell",
-    "Win32_UI_WindowsAndMessaging",
+  "Win32_Graphics_Gdi",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
 ] }
 
 [dev-dependencies]

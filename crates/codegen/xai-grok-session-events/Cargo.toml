@@ -1,9 +1,9 @@
 [package]
+description = "Typed per-session event log written as JSON lines"
+edition.workspace = true
 license = "Apache-2.0"
 name = "xai-grok-session-events"
 version = "0.1.0"
-edition.workspace = true
-description = "Typed per-session event log written as JSON lines"
 
 [dependencies]
 # RFC 3339 timestamps stamped on every event line at write time.
